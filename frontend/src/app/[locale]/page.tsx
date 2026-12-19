@@ -209,7 +209,50 @@ export default async function Home({
               ))}
             </div>
           </div>
-        </section>        <section className="section">
+        </section>        <section className="section home-shortcuts">
+          <div className="container shortcut-grid">
+            <Link href={`/${locale}/admission`} className="shortcut-card">
+              <span className="shortcut-kicker">{locale === 'uz' ? 'ABITURIYENTLAR UCHUN' : locale === 'ru' ? 'АБИТУРИЕНТАМ' : 'FOR APPLICANTS'}</span>
+              <strong>{content.admission}</strong>
+              <span>{locale === 'uz' ? 'Qabul tartibi va kerakli ma’lumotlar' : locale === 'ru' ? 'Порядок приёма и полезная информация' : 'Admission process and useful information'}</span>
+              <b>↗</b>
+            </Link>
+            <Link href={`/${locale}/departments`} className="shortcut-card">
+              <span className="shortcut-kicker">{locale === 'uz' ? 'TA’LIM JARAYONI' : locale === 'ru' ? 'ОБРАЗОВАТЕЛЬНЫЙ ПРОЦЕСС' : 'LEARNING'}</span>
+              <strong>{content.departments}</strong>
+              <span>{content.departmentsText}</span>
+              <b>↗</b>
+            </Link>
+            <Link href={`/${locale}/quality`} className="shortcut-card shortcut-featured">
+              <span className="shortcut-kicker">{locale === 'uz' ? 'OCHIQ VA SHAFFOF FAOLIYAT' : locale === 'ru' ? 'ОТКРЫТАЯ И ПРОЗРАЧНАЯ ДЕЯТЕЛЬНОСТЬ' : 'OPEN AND TRANSPARENT'}</span>
+              <strong>{content.quality}</strong>
+              <span>{content.accreditationText}</span>
+              <b>↗</b>
+            </Link>
+          </div>
+        </section>
+
+        <section className="section home-announcements">
+          <div className="container">
+            <div className="sectionhead">
+              <div>
+                <h2>{locale === 'uz' ? 'So‘nggi e’lonlar' : locale === 'ru' ? 'Последние объявления' : 'Latest announcements'}</h2>
+                <p className="sub">{locale === 'uz' ? 'O‘quvchilar, ota-onalar va pedagoglar uchun rasmiy xabarlar.' : locale === 'ru' ? 'Официальная информация для учащихся, родителей и педагогов.' : 'Official information for students, parents and teachers.'}</p>
+              </div>
+              <Link className="btn outline dark-outline" href={`/${locale}/announcements`}>{locale === 'uz' ? 'Barcha e’lonlar' : locale === 'ru' ? 'Все объявления' : 'All announcements'}</Link>
+            </div>
+            <div className="announcement-panel">
+              <div className="announcement-mark">!</div>
+              <div>
+                <strong>{locale === 'uz' ? 'Rasmiy e’lonlar bo‘limi' : locale === 'ru' ? 'Раздел официальных объявлений' : 'Official announcements'}</strong>
+                <p>{locale === 'uz' ? 'Litsey faoliyatiga oid tasdiqlangan e’lonlar ushbu bo‘limda joylashtiriladi.' : locale === 'ru' ? 'Утверждённые объявления о деятельности лицея публикуются в этом разделе.' : 'Approved announcements about lyceum activities are published in this section.'}</p>
+              </div>
+              <Link href={`/${locale}/announcements`}>{content.more} →</Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="section">
           <div className="container">
             <div className="sectionhead">
               <div>
