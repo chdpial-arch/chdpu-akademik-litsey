@@ -140,16 +140,18 @@ export default async function Home({
 
   const facilities = [
     { number: '02', title: content.computer, detail: content.computers },
-    { number: '05', title: content.boards, detail: 'Interactive learning technology' },
-    { number: '14', title: content.projectors, detail: 'Visual learning equipment' },
-    { number: '100', title: 'Mbit/s', detail: 'Internet connection' },
+    { number: '05', title: content.boards, detail: locale==='uz'?'Ta’lim jarayonida foydalaniladigan interaktiv texnologiyalar':locale==='ru'?'Интерактивные технологии для учебного процесса':'Interactive technology for teaching' },
+    { number: '14', title: content.projectors, detail: locale==='uz'?'O‘quv materiallarini namoyish etish vositalari':locale==='ru'?'Средства визуализации учебных материалов':'Visual teaching equipment' },
+    { number: '100', title: 'Mbit/s', detail: locale==='uz'?'UZTELECOM internet aloqasi':locale==='ru'?'Интернет-соединение UZTELECOM':'UZTELECOM internet connection' },
   ];
 
   const links = [
     { href: `/${locale}/departments`, title: content.departments, text: content.departmentsText, icon: '01' },
     { href: `/${locale}/library`, title: content.library, text: content.libraryText, icon: '02' },
-    { href: `/${locale}/about`, title: content.admission, text: content.admissionText, icon: '03' },
-    { href: `/${locale}/news`, title: content.gallery, text: content.galleryText, icon: '04' },
+    { href: `/${locale}/admission`, title: content.admission, text: content.admissionText, icon: '03' },
+    { href: `/${locale}/gallery`, title: content.gallery, text: content.galleryText, icon: '04' },
+    { href: `/${locale}/documents`, title: content.documents, text: content.documents, icon: '05' },
+    { href: `/${locale}/contact`, title: content.contact, text: content.contactText, icon: '06' },
   ];
 
   return (
