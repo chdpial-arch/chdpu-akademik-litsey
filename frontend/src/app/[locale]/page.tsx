@@ -176,30 +176,39 @@ export default async function Home({
 
 
 
-        <section className="section home-shortcuts">
-          <div className="container shortcut-grid">
-            <Link href={`/${locale}/admission`} className="shortcut-card">
-              <span className="shortcut-kicker">{locale === 'uz' ? 'ABITURIYENTLAR UCHUN' : locale === 'ru' ? 'АБИТУРИЕНТАМ' : 'FOR APPLICANTS'}</span>
-              <strong>{content.admission}</strong>
-              <span>{locale === 'uz' ? 'Qabul tartibi va kerakli ma’lumotlar' : locale === 'ru' ? 'Порядок приёма и полезная информация' : 'Admission process and useful information'}</span>
-              <b>↗</b>
-            </Link>
-            <Link href={`/${locale}/departments`} className="shortcut-card">
-              <span className="shortcut-kicker">{locale === 'uz' ? 'TA’LIM JARAYONI' : locale === 'ru' ? 'ОБРАЗОВАТЕЛЬНЫЙ ПРОЦЕСС' : 'LEARNING'}</span>
-              <strong>{content.departments}</strong>
-              <span>{content.departmentsText}</span>
-              <b>↗</b>
-            </Link>
-            <Link href={`/${locale}/quality`} className="shortcut-card shortcut-featured">
-              <span className="shortcut-kicker">{locale === 'uz' ? 'OCHIQ VA SHAFFOF FAOLIYAT' : locale === 'ru' ? 'ОТКРЫТАЯ И ПРОЗРАЧНАЯ ДЕЯТЕЛЬНОСТЬ' : 'OPEN AND TRANSPARENT'}</span>
-              <strong>{content.quality}</strong>
-              <span>{content.accreditationText}</span>
-              <b>↗</b>
-            </Link>
+        <section className="home-quick-area">
+          <div className="container">
+            <div className="quick-links-grid">
+              <Link href={`/${locale}/admission`} className="quick-link-card">
+                <span className="quick-link-icon" aria-hidden="true">♟</span>
+                <span>{locale === 'uz' ? 'Abituriyentlar uchun' : locale === 'ru' ? 'Абитуриентам' : 'For applicants'}</span>
+                <b aria-hidden="true">›</b>
+              </Link>
+              <Link href={`/${locale}/announcements`} className="quick-link-card">
+                <span className="quick-link-icon" aria-hidden="true">♟♟</span>
+                <span>{locale === 'uz' ? 'O‘quvchilar uchun' : locale === 'ru' ? 'Для учащихся' : 'For students'}</span>
+                <b aria-hidden="true">›</b>
+              </Link>
+              <Link href={`/${locale}/departments`} className="quick-link-card">
+                <span className="quick-link-icon" aria-hidden="true">▣</span>
+                <span>{locale === 'uz' ? 'Pedagoglar uchun' : locale === 'ru' ? 'Для педагогов' : 'For teachers'}</span>
+                <b aria-hidden="true">›</b>
+              </Link>
+              <Link href={`/${locale}/library`} className="quick-link-card">
+                <span className="quick-link-icon" aria-hidden="true">▤</span>
+                <span>{locale === 'uz' ? 'Kutubxona (ARM)' : locale === 'ru' ? 'Библиотека (ИРЦ)' : 'Library (IRC)'}</span>
+                <b aria-hidden="true">›</b>
+              </Link>
+              <Link href={`/${locale}/quality`} className="quick-link-card">
+                <span className="quick-link-icon" aria-hidden="true">♜</span>
+                <span>{locale === 'uz' ? 'Ta’lim sifati va akkreditatsiya' : locale === 'ru' ? 'Качество образования и аккредитация' : 'Education quality and accreditation'}</span>
+                <b aria-hidden="true">›</b>
+              </Link>
+            </div>
           </div>
         </section>
 
-        <TelegramNews locale={locale} />
+        <TelegramNews locale={locale} compact />
 
         <section className="section home-announcements">
           <div className="container">
