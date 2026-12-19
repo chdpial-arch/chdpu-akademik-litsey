@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 502 676" role="img" aria-labelledby="title">
+<title id="title">CHDPU Akademik litseyi</title>
+<rect width="502" height="676" fill="#fff"/>
+<g fill="none" stroke="#aaa894" stroke-width="22" stroke-linejoin="miter">
+<path d="M251 13 443 123 443 349 251 459 59 349 59 123Z"/>
+</g>
+<g fill="none" stroke="#777" stroke-width="17" stroke-linejoin="miter" stroke-linecap="square">
+<path d="M114 145 251 222 388 145"/>
+<path d="M123 192 123 317 251 386 379 317 379 192"/>
+<path d="M251 222 251 386"/>
+<path d="M154 258 229 300"/>
+<path d="M154 284 229 326"/>
+</g>
+<path d="M310 213 343 194 343 261 325 250 310 266Z" fill="#777"/>
+<g fill="#aaa894" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+<text x="251" y="584" font-size="112" letter-spacing="1">CHDPU</text>
+<text x="251" y="647" font-size="44" letter-spacing="1">AKADEMIK LITSEYI</text>
+</g>
+</svg>
