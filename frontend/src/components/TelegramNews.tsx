@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Locale } from '@/lib/i18n';
 
 type Post = { id:string; title:string; text:string; date:string; image:string; url:string };
@@ -110,6 +111,7 @@ export async function TelegramNews({locale,compact=false}:{locale:Locale;compact
     <div className="container">
       <div className="sectionhead">
         <div><h2>{t.heading}</h2><p className="sub">{t.lead}</p></div>
+        <Link className="news-all-link" href={`/${locale}/news`}>{t.all} →</Link>
       </div>
       {shown.length===0
         ? <div className="card"><p>{t.empty}</p><p style={{marginTop:10}}><a href="https://t.me/chdpial" target="_blank" rel="noreferrer">@chdpial →</a></p></div>
