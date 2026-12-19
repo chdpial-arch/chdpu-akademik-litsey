@@ -187,7 +187,43 @@ export default async function Home({
           </div>
         </section>
 
-        <section className="section">
+
+
+        <section className="section home-news" aria-label="Latest lyceum news">
+          <div className="container">
+            <div className="sectionhead">
+              <div>
+                <h2>{locale === 'uz' ? 'So‘nggi yangiliklar va fotolavhalar' : locale === 'ru' ? 'Последние новости и фотографии' : 'Latest news and photos'}</h2>
+                <p className="sub">{locale === 'uz' ? 'Rasmiy @chdpial Telegram kanalidan' : locale === 'ru' ? 'Из официального Telegram-канала @chdpial' : 'From the official @chdpial Telegram channel'}</p>
+              </div>
+              <Link className="btn outline" style={{background:'#12375e',color:'#fff',borderColor:'#12375e'}} href={`/${locale}/news`}>{content.allNews}</Link>
+            </div>
+            <div className="grid">
+              {[
+                { id: '16819', title: locale === 'uz' ? 'Yangi o‘quv yilining boshlanishi' : locale === 'ru' ? 'Начало нового учебного года' : 'Beginning of the new academic year' },
+                { id: '16609', title: locale === 'uz' ? '2026/2027-o‘quv yili uchun qabul' : locale === 'ru' ? 'Приём на 2026/2027 учебный год' : 'Admissions for 2026/2027' },
+                { id: '16705', title: locale === 'uz' ? 'Akkreditatsiya bo‘yicha seminar-trening' : locale === 'ru' ? 'Семинар-тренинг по аккредитации' : 'Accreditation training seminar' },
+              ].map((post, index) => (
+                <article className="card telegram-news-card" key={post.id}>
+                  <h3>{post.title}</h3>
+                  <iframe
+                    src={`https://t.me/chdpial/${post.id}?embed=1`}
+                    title={post.title}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    width="100%"
+                    height="430"
+                    frameBorder="0"
+                    scrolling="no"
+                    allowFullScreen
+                  />
+                  <a href={`https://t.me/chdpial/${post.id}`} target="_blank" rel="noreferrer">
+                    {locale === 'uz' ? 'Telegramdagi asl xabarni ko‘rish' : locale === 'ru' ? 'Открыть оригинал в Telegram' : 'View original Telegram post'} ↗
+                  </a>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>        <section className="section">
           <div className="container">
             <div className="sectionhead">
               <div>
