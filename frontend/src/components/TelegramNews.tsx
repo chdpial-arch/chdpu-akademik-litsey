@@ -30,11 +30,12 @@ function imageUrl(value:string) {
 }
 
 function firstPhoto(block:string):string|null {
-  // Telegram photos may be styled on the photo wrapper or a nested element.
-  // Never use the channel avatar, generic placeholder, or unrelated image as a post photo.
-  const photoMarkup = block.match(/<a[^>]*tgme_widget_message_photo_wrap[^>]*>[\s\S]*?<\/a>/gi) || [];
+  // Use RegExp constructors to avoid TSX parsing ambiguity around HTML closing tags.
+  const wrapperPattern = new RegExp('<a[^>]*tgme_widget_message_photo_wrap[^>]*>[\\s\\S]*?<\\/a>', 'gi');
+  const photoMarkup = block.match(wrapperPattern) || [];
+  const backgroundPattern = new RegExp("background-image\\s*:\\s*url\\(\\s*(['\"]?)(.*?)\\1\\s*\\)", 'gi');
   for (const markup of photoMarkup) {
-    const urls = [...markup.matchAll(/background-image\s*:\s*url\(\s*(['"]?)(.*?)\1\s*\)/gi)];
+    const urls = [...markup.matchAll(backgroundPattern)];
     for (const match of urls) {
       const url=imageUrl(match[2]);
       if (/^https:\/\/(?:cdn\d*\.)?(?:telesco\.pe|telegram-cdn\.org)\//i.test(url)) return url;
@@ -47,7 +48,6 @@ function firstPhoto(block:string):string|null {
   }
   return null;
 }
-
 async function getPosts():Promise<Post[]> {
   try {
     const posts:Post[] = [];
