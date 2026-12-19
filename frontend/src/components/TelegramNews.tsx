@@ -30,7 +30,6 @@ function imageUrl(value:string) {
 }
 
 function firstPhoto(block:string):string|null {
-  // Telegram public posts expose the first attached photo as a background image.
   const photoBlock = block.match(/<a[^>]+class="[^"]*tgme_widget_message_photo_wrap[^"]*"[^>]*>/i)?.[0] || block;
   const css = photoBlock.match(/background-image\s*:\s*url\(\s*(['"]?)(.*?)\1\s*\)/i);
   if (css?.[2]) return imageUrl(css[2]);
@@ -40,40 +39,45 @@ function firstPhoto(block:string):string|null {
 
 async function getPosts():Promise<Post[]> {
   try {
-    const response = await fetch('https://t.me/s/chdpial', {
-      next:{ revalidate:180 },
-      headers:{'user-agent':'Mozilla/5.0 (compatible; CHDPU-Lyceum-News/1.0)'}
-    });
-    if (!response.ok) return [];
-    const html = await response.text();
-    const blocks = html.match(/<div class="tgme_widget_message_wrap[\s\S]*?(?=<div class="tgme_widget_message_wrap|$)/g) || [];
     const posts:Post[] = [];
     const seen = new Set<string>();
-    for (const block of blocks) {
-      const postMatch = block.match(/data-post="chdpial\/(\d+)"/);
-      if (!postMatch) continue;
-      const id = postMatch[1];
-      if (seen.has(id)) continue;
-      const textMatch = block.match(/<div class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
-      if (!textMatch) continue;
-      const text = plainText(textMatch[1]).replace(/\n{3,}/g,'\n\n');
-      // Faqat matnida @chdpial belgisi bor va kamida bitta haqiqiy surati mavjud postlar.
-      if (!text || !/@chdpial\b/i.test(text)) continue;
-      const image = firstPhoto(block);
-      if (!image) continue;
-      const title = (text.split('\n').map(s=>s.trim()).find(s=>s && !/^@chdpial\b/i.test(s))
-        || 'CHDPU akademik litseyi yangiligi').slice(0,150);
-      const dateMatch = block.match(/<time[^>]*datetime="([^"]+)"/i);
-      posts.push({
-        id,
-        title,
-        text,
-        date:dateMatch ? dateMatch[1] : '',
-        image,
-        url:'https://t.me/chdpial/'+id
+    let before:number|undefined;
+    // Telegram sahifalarini ketma-ket ko‘rib, eng yangi 20 ta mos rasmli postni yig‘amiz.
+    for (let page=0; page<10 && posts.length<20; page++) {
+      const url = before ? `https://t.me/s/chdpial?before=${before}` : 'https://t.me/s/chdpial';
+      const response = await fetch(url, {
+        next:{ revalidate:180 },
+        headers:{'user-agent':'Mozilla/5.0 (compatible; CHDPU-Lyceum-News/1.0)'}
       });
-      seen.add(id);
-      if(posts.length>=20) break;
+      if (!response.ok) break;
+      const html = await response.text();
+      const blocks = html.match(/<div class="tgme_widget_message_wrap[\s\S]*?(?=<div class="tgme_widget_message_wrap|$)/g) || [];
+      if (!blocks.length) break;
+      let oldestOnPage:number|undefined;
+      for (const block of blocks) {
+        const postMatch = block.match(/data-post="chdpial\/(\d+)"/);
+        if (!postMatch) continue;
+        const id = postMatch[1];
+        oldestOnPage = Number(id);
+        if (seen.has(id)) continue;
+        const textMatch = block.match(/<div class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
+        if (!textMatch) continue;
+        const text = plainText(textMatch[1]).replace(/\n{3,}/g,'\n\n');
+        if (!text || !/@chdpial\b/i.test(text)) continue;
+        const image = firstPhoto(block);
+        if (!image) continue;
+        const title = (text.split('\n').map(s=>s.trim()).find(s=>s && !/^@chdpial\b/i.test(s))
+          || 'CHDPU akademik litseyi yangiligi').slice(0,150);
+        const dateMatch = block.match(/<time[^>]*datetime="([^"]+)"/i);
+        posts.push({
+          id, title, text, date:dateMatch ? dateMatch[1] : '', image,
+          url:'https://t.me/chdpial/'+id
+        });
+        seen.add(id);
+        if(posts.length>=20) break;
+      }
+      if (!oldestOnPage || (before && oldestOnPage>=before)) break;
+      before=oldestOnPage;
     }
     return posts;
   } catch {
