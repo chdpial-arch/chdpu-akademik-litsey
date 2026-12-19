@@ -47,3 +47,30 @@ The current UI uses clearly identified initial/placeholder statistics. Replace t
 
 ## Implementation status
 This repository is an initial development scaffold, not yet a production-ready website. Authentication/RBAC administration, full CMS workflows, Telegram webhook processing, document exports, object storage, automated tests, and database migrations still need implementation and verification. Do not expose administrative operations until authentication and authorization are implemented.
+
+
+## Yangiliklar admin paneli
+
+Yangiliklarni Telegramdan import qilish o‘rniga administrator sayt ichidagi paneldan boshqaradi.
+
+- Admin sahifa: `/uz/admin`
+- Kirish: `ADMIN_EMAIL` va `ADMIN_PASSWORD` muhit o‘zgaruvchilari orqali yaratiladigan super administrator.
+- Yangilik yaratish: sarlavha, matn, rasm, qoralama yoki e’lon qilish.
+- Rasmni kompyuterdan yuklash uchun Cloudinary sozlamalari talab qilinadi. Cloudinary sozlanmaguncha rasm URL manzilini kiritish mumkin.
+- Ommaviy yangiliklar faqat `published` holatidagi yozuvlardan olinadi.
+
+### Render sozlamalari
+
+1. Shu GitHub repozitoriysidan alohida **Web Service** yarating. Root Directory: `backend`; Runtime: Docker; Dockerfile: `./Dockerfile`.
+2. Render PostgreSQL yarating va backend xizmatiga uning **Internal Database URL** manzilini `DATABASE_URL` sifatida ulang.
+3. Backend Environment qiymatlari:
+   - `SECRET_KEY`: uzun, tasodifiy va maxfiy kalit.
+   - `FRONTEND_ORIGIN`: frontend Render URL manzili, masalan `https://chdpu-akademik-litsey-frontend.onrender.com`.
+   - `ADMIN_EMAIL`: administrator email manzili.
+   - `ADMIN_PASSWORD`: kamida 12 belgili, noyob parol.
+   - `ADMIN_FULL_NAME`: administrator ismi.
+   - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`: Cloudinary hisobidan olinadi; rasm yuklash uchun kerak.
+4. Backend deploy bo‘lgach, uning URL manzilini frontend xizmatining Environment bo‘limida `NEXT_PUBLIC_API_URL` sifatida kiriting (masalan, `https://chdpu-api.onrender.com`) va frontendni qayta deploy qiling. Bu qiymat build vaqtida ishlatiladi.
+5. Frontend ochilgach `/uz/admin` sahifasiga kiring.
+
+**Xavfsizlik:** admin paroli va `SECRET_KEY` ni GitHub kodiga yozmang. Ularni faqat Render Environment ichida saqlang. Cloudinary kalitlarini ham ommaga oshkor qilmang.
