@@ -12,3 +12,13 @@
 .footer{background:#082846;color:#e9f1f8;padding:40px 0;margin-top:35px}.footergrid{display:grid;grid-template-columns:2fr 2fr 1fr;gap:30px}.footer h3{font-size:15px;margin:0 0 12px}.footer p{font-size:13px;line-height:1.7;color:#c3d0dc;margin:0}
 @media(max-width:1100px){.headrow{align-items:flex-start;padding:15px 0;flex-direction:column;gap:10px}.brand{flex-basis:auto;max-width:100%}.nav{justify-content:flex-start;gap:8px 18px}.telegram-news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr))} .home-hero{min-height:auto}}
 @media(max-width:650px){.container{width:min(100% - 28px,1240px)}.toprow{padding:9px 0;align-items:flex-start;flex-direction:column;gap:6px}.top-contact{gap:14px}.headrow{min-height:auto}.brand-logo{width:54px;height:54px;flex-basis:54px}.brand-copy strong{font-size:11px}.brand-copy small{font-size:8px;letter-spacing:1px}.nav{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:5px}.nav a{font-size:12px}.news-hero{min-height:300px;background-position:58% center} .home-hero{min-height:auto;aspect-ratio:3/1;background-position:center}.home-hero .container{padding:34px 0}.home-hero h1{font-size:34px}.home-hero p{font-size:16px}.news-hero-inner{padding:36px 0}.news-hero h1{font-size:34px}.news-hero p{font-size:16px}.section{padding:32px 0}.sectionhead{align-items:flex-start;flex-direction:column}.sectionhead h2{font-size:23px}.telegram-news-grid,.shortcut-grid,.grid,.footergrid{grid-template-columns:1fr}.telegram-post-image-link,.telegram-post-noimage{height:210px}.announcement-panel{align-items:flex-start;flex-wrap:wrap}.announcement-panel>a{margin-left:0}.footer{margin-top:20px}}
+
+/* Telegram yangiliklari: surat, matn va batafsil ko'rinish */
+.telegram-post-image-link{position:relative}
+.telegram-post-image{object-position:center}
+.telegram-post-details[open]{padding-top:2px}
+.telegram-post-full p{white-space:pre-wrap;margin:0}
+.telegram-post-detail-image{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;background:#f2f5f8;border-radius:9px;margin:0 0 14px}
+.telegram-post-details>a{display:inline-block;margin:2px 0 4px}
+@media(max-width:900px){.telegram-news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.telegram-news-grid{grid-template-columns:1fr}.telegram-post-image-link,.telegram-post-noimage{height:220px}}
