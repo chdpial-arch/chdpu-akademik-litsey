@@ -46,7 +46,7 @@ The current UI uses clearly identified initial/placeholder statistics. Replace t
 
 
 ## Implementation status
-This repository is an initial development scaffold, not yet a production-ready website. Authentication/RBAC administration, full CMS workflows, Telegram webhook processing, document exports, object storage, automated tests, and database migrations still need implementation and verification. Do not expose administrative operations until authentication and authorization are implemented.
+This repository is an active development project and is not yet production-verified. News administration now includes JWT login, role checks, create/delete/publish workflows, and optional Cloudinary image uploads. Full CMS workflows for other content types, document exports, audit coverage, automated tests, and database migrations remain to be implemented and verified.
 
 
 ## Yangiliklar admin paneli
