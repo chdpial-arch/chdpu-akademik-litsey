@@ -1,2 +1,7 @@
-import {InfoPage} from '@/components/InfoPage'; import {type Locale} from '@/lib/i18n';
-export default async function Page({params}:{params:Promise<{locale:string}>}){const {locale:r}=await params;const l=(['uz','ru','en'].includes(r)?r:'uz') as Locale;return <InfoPage locale={l} title={{uz:'Aloqa',ru:'Контакты',en:'Contact'}[l]} description={{uz:'Manzil: Toshkent viloyati, Chirchiq shahri, Sh. Rashidov ko‘chasi, 24-uy. Telefon: +998 55 903 01 25.',ru:'Адрес: Ташкентская область, город Чирчик, улица Ш. Рашидова, дом 24. Телефон: +998 55 903 01 25.',en:'Address: 24 Sh. Rashidov Street, Chirchik, Tashkent Region. Phone: +998 55 903 01 25.'}[l]}/>}
+import { InfoPage } from '@/components/InfoPage';
+import { type Locale } from '@/lib/i18n';
+export default async function Page({params}:{params:Promise<{locale:string}>}) {
+ const {locale:raw}=await params;
+ const locale=(['uz','ru','en'].includes(raw)?raw:'uz') as Locale;
+ return <InfoPage locale={locale} section="contact" />;
+}
