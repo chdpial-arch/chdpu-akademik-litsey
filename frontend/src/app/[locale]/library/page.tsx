@@ -1,0 +1,2 @@
+import {InfoPage} from '@/components/InfoPage'; import {type Locale} from '@/lib/i18n';
+export default async function Page({params}:{params:Promise<{locale:string}>}){const {locale:r}=await params;const l=(['uz','ru','en'].includes(r)?r:'uz') as Locale;return <InfoPage locale={l} title={{uz:'Elektron kutubxona',ru:'Электронная библиотека',en:'Digital library'}[l]} description={{uz:'Darsliklar, elektron adabiyotlar va metodik materiallar.',ru:'Учебники, электронная литература и методические материалы.',en:'Textbooks, e-books and methodological resources.'}[l]}/>}

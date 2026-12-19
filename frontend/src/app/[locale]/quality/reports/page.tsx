@@ -1,0 +1,2 @@
+import {InfoPage} from '@/components/InfoPage'; import {type Locale} from '@/lib/i18n';
+export default async function Page({params}:{params:Promise<{locale:string}>}){const {locale:r}=await params;const l=(['uz','ru','en'].includes(r)?r:'uz') as Locale;return <InfoPage locale={l} title={{uz:'Hisobotlar',ru:'Отчёты',en:'Reports'}[l]} description={{uz:'Akkreditatsiya va ta’lim sifati boshqaruvi bo‘limi.',ru:'Раздел управления аккредитацией и качеством образования.',en:'Accreditation and education quality management section.'}[l]}/>}

@@ -39,10 +39,11 @@ npm run dev
 - Initial PostgreSQL models for users, roles, news, criteria, indicators, evidence, translations, and audit events
 - Docker Compose for local integration
 
-## Implementation status
-This repository is an initial development scaffold, not yet a production-ready website. Authentication/RBAC administration, full CMS workflows, Telegram webhook processing, document exports, object storage, automated tests, and database migrations still need implementation and verification. Do not expose administrative operations until authentication and authorization are implemented.
-
 ## Before production
 Configure HTTPS, strong secrets, CORS origins, database backups, persistent object storage, email delivery, Telegram webhook secret, and a production migration workflow. Do not commit `.env` or credentials.
 
 The current UI uses clearly identified initial/placeholder statistics. Replace them with approved institutional data before public launch. No demo data is represented as verified institutional facts.
+
+
+## Implementation status
+This repository is an initial development scaffold, not yet a production-ready website. Authentication/RBAC administration, full CMS workflows, Telegram webhook processing, document exports, object storage, automated tests, and database migrations still need implementation and verification. Do not expose administrative operations until authentication and authorization are implemented.

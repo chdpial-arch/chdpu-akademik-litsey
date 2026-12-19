@@ -1,0 +1,2 @@
+import {InfoPage} from '@/components/InfoPage'; import {type Locale} from '@/lib/i18n';
+export default async function Page({params}:{params:Promise<{locale:string}>}){const {locale:r}=await params;const l=(['uz','ru','en'].includes(r)?r:'uz') as Locale;return <InfoPage locale={l} title={{uz:'Litsey haqida',ru:'О лицее',en:'About the lyceum'}[l]} description={{uz:'Tarix, missiya, strategik maqsadlar va tashkiliy tuzilma.',ru:'История, миссия, стратегические цели и организационная структура.',en:'History, mission, strategic goals and organizational structure.'}[l]}/>}
