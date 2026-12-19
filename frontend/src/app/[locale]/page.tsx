@@ -280,36 +280,6 @@ export default async function Home({
 
         <section className="section">
           <div className="container">
-            <div className="sectionhead">
-              <div>
-                <h2>{content.news}</h2>
-                <p className="sub">{content.newsText}</p>
-              </div>
-              <Link className="btn outline" href={`/${locale}/news`}>
-                {content.allNews}
-              </Link>
-            </div>
-            <div className="grid">
-              {latestNews.map((item) => (
-                <article className="card" key={item.title}>
-                  <p className="sub">{item.date}</p>
-                  <h3 style={{ marginTop: 10 }}>{item.title}</h3>
-                  <p style={{ marginTop: 10 }}>{item.text}</p>
-                </article>
-              ))}
-            </div>
-            <p style={{ marginTop: 18 }}>
-              <a href={`/${locale}/news`}>{content.allNews} →</a>
-              {' · '}
-              <a href="https://t.me/chdpial" target="_blank" rel="noreferrer">
-                {content.telegram} — @chdpial
-              </a>
-            </p>
-          </div>
-        </section>
-
-        <section className="section">
-          <div className="container">
             <div className="card">
               <h2>{content.contact}</h2>
               <p className="sub">{content.contactText}</p>
