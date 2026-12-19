@@ -138,6 +138,20 @@ export default async function Home({
     },
   }[locale];
 
+  const latestNews = locale === 'uz' ? [
+    {date:'2026-yil 2-sentabr',title:'2026/2027-o‘quv yili boshlandi',text:'Yangi o‘quv yili va Mustaqillikning 35 yilligiga bag‘ishlangan bayram tadbiri o‘tkazildi.'},
+    {date:'2026-yil 10-iyul',title:'Qabul-2026 yakunlari',text:'487 ta ariza, 189 ta qabul kvotasi va har bir o‘ringa o‘rtacha 2,6 nafar abituriyent.'},
+    {date:'2026-yil 23–25-iyul',title:'Akkreditatsiya bo‘yicha seminar',text:'Ichki baholashni tashkil etish bo‘yicha seminar-treningda litsey vakili ishtirok etdi.'},
+  ] : locale === 'ru' ? [
+    {date:'2 сентября 2026 года',title:'Начался 2026/2027 учебный год',text:'Состоялось мероприятие, посвящённое началу учебного года и 35-летию независимости.'},
+    {date:'10 июля 2026 года',title:'Итоги приёма-2026',text:'487 заявлений, квота 189 мест, в среднем 2,6 абитуриента на место.'},
+    {date:'23–25 июля 2026 года',title:'Семинар по аккредитации',text:'Представитель лицея участвовал в тренинге по организации внутренней оценки.'},
+  ] : [
+    {date:'2 September 2026',title:'The 2026/2027 academic year began',text:'A ceremony marked the start of the academic year and the 35th anniversary of independence.'},
+    {date:'10 July 2026',title:'2026 admission results',text:'487 applications, 189 places and an average of 2.6 applicants per place.'},
+    {date:'23–25 July 2026',title:'Accreditation training seminar',text:'A lyceum representative attended training on organizing internal evaluation.'},
+  ];
+
   const facilities = [
     { number: '02', title: content.computer, detail: content.computers },
     { number: '05', title: content.boards, detail: locale==='uz'?'Ta’lim jarayonida foydalaniladigan interaktiv texnologiyalar':locale==='ru'?'Интерактивные технологии для учебного процесса':'Interactive technology for teaching' },
@@ -253,14 +267,22 @@ export default async function Home({
                 {content.allNews}
               </Link>
             </div>
-            <div className="card">
-              <p>{content.newsText}</p>
-              <p style={{ marginTop: 12 }}>
-                <a href="https://t.me/chdpial" target="_blank" rel="noreferrer">
-                  {content.telegram} — @chdpial →
-                </a>
-              </p>
+            <div className="grid">
+              {latestNews.map((item) => (
+                <article className="card" key={item.title}>
+                  <p className="sub">{item.date}</p>
+                  <h3 style={{ marginTop: 10 }}>{item.title}</h3>
+                  <p style={{ marginTop: 10 }}>{item.text}</p>
+                </article>
+              ))}
             </div>
+            <p style={{ marginTop: 18 }}>
+              <a href={`/${locale}/news`}>{content.allNews} →</a>
+              {' · '}
+              <a href="https://t.me/chdpial" target="_blank" rel="noreferrer">
+                {content.telegram} — @chdpial
+              </a>
+            </p>
           </div>
         </section>
 
