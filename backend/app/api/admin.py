@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.core.database import get_db
 from app.core.security import verify_password, create_access_token, decode_access_token
-from app.models import User, News
+from app.models import User, News, Role
 
 router = APIRouter(prefix="/api/v1")
 
@@ -36,6 +36,9 @@ def current_admin(authorization: Annotated[str | None, Header()] = None,
     user = db.scalar(select(User).where(User.email == subject, User.is_active.is_(True)))
     if not user:
         raise HTTPException(status_code=401, detail="Foydalanuvchi topilmadi")
+    role = db.get(Role, user.role_id) if user.role_id else None
+    if not role or role.name not in ("super_admin", "director", "editor"):
+        raise HTTPException(status_code=403, detail="Yangiliklarni boshqarish huquqi yo‘q")
     return user
 
 @router.post("/auth/login")
