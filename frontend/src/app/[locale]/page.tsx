@@ -158,7 +158,7 @@ export default async function Home({
   return (
     <SiteShell locale={locale}>
       <main>
-        <section className="hero">
+        <section className="home-hero">
           <div className="container">
             <div className="eyebrow">{content.badge}</div>
             <h1>{content.title}</h1>
@@ -175,8 +175,6 @@ export default async function Home({
         </section>
 
 
-
-        <TelegramNews locale={locale} compact />
 
         <section className="section home-shortcuts">
           <div className="container shortcut-grid">
@@ -200,6 +198,8 @@ export default async function Home({
             </Link>
           </div>
         </section>
+
+        <TelegramNews locale={locale} />
 
         <section className="section home-announcements">
           <div className="container">

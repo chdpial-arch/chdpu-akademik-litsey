@@ -51,19 +51,8 @@ export async function TelegramNews({locale,compact=false}:{locale:Locale;compact
   const posts=await getPosts();
   const t=labels[locale];
   const shown=compact?posts.slice(0,4):posts;
-  const heroImage=posts.find(post=>post.image)?.image;
+  
   return <>
-    {compact && <section className="news-hero" style={heroImage?{backgroundImage:`linear-gradient(90deg,rgba(5,35,69,.94) 0%,rgba(5,35,69,.78) 42%,rgba(5,35,69,.12) 100%),url("${heroImage}")`}:undefined}>
-      <div className="container news-hero-inner">
-        <span className="hero-kicker">CHIRCHIQ DAVLAT PEDAGOGIKA UNIVERSITETI</span>
-        <h1>{t.hero}</h1>
-        <p>{t.tagline}</p>
-        <div className="hero-actions">
-          <Link className="hero-button" href={`/${locale}/about`}>{locale==='uz'?'Litsey haqida':locale==='ru'?'О лицее':'About the lyceum'}</Link>
-          <Link className="hero-button hero-button-light" href={`/${locale}/quality`}>{locale==='uz'?'Ta’lim sifati':locale==='ru'?'Качество образования':'Education quality'}</Link>
-        </div>
-      </div>
-    </section>}
     <section className="section home-news">
       <div className="container">
         <div className="sectionhead"><div><h2>{t.heading}</h2><p className="sub">{t.lead}</p></div>{compact&&<Link className="btn outline dark-outline" href={'/'+locale+'/news'}>{t.all}</Link>}</div>
