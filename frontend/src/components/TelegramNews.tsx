@@ -30,11 +30,22 @@ function imageUrl(value:string) {
 }
 
 function firstPhoto(block:string):string|null {
-  const photoBlock = block.match(/<a[^>]+class="[^"]*tgme_widget_message_photo_wrap[^"]*"[^>]*>/i)?.[0] || block;
-  const css = photoBlock.match(/background-image\s*:\s*url\(\s*(['"]?)(.*?)\1\s*\)/i);
-  if (css?.[2]) return imageUrl(css[2]);
-  const img = block.match(/<img[^>]+(?:src|data-src)=['"]([^'"]+)['"]/i);
-  return img?.[1] ? imageUrl(img[1]) : null;
+  // Telegram photos may be styled on the photo wrapper or a nested element.
+  // Never use the channel avatar, generic placeholder, or unrelated image as a post photo.
+  const photoMarkup = block.match(/<a[^>]*tgme_widget_message_photo_wrap[^>]*>[\\s\\S]*?<\\/a>/gi) || [];
+  for (const markup of photoMarkup) {
+    const urls = [...markup.matchAll(/background-image\\s*:\\s*url\\(\\s*(['"]?)(.*?)\\1\\s*\\)/gi)];
+    for (const match of urls) {
+      const url=imageUrl(match[2]);
+      if (/^https:\\/\\/(?:cdn\\d*\\.)?(?:telesco\\.pe|telegram-cdn\\.org)\\//i.test(url)) return url;
+    }
+    const photoImg=markup.match(/<img[^>]+src=['"]([^'"]+)['"]/i);
+    if(photoImg?.[1]) {
+      const url=imageUrl(photoImg[1]);
+      if (/^https:\\/\\/(?:cdn\\d*\\.)?(?:telesco\\.pe|telegram-cdn\\.org)\\//i.test(url)) return url;
+    }
+  }
+  return null;
 }
 
 async function getPosts():Promise<Post[]> {
